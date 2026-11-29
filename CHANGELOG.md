@@ -4,6 +4,14 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- The zero-scale check and `sanitize` cover the nine `IQ` formats: `IQ1_S`, `IQ1_M`, `IQ2_XXS`, `IQ2_XS`, `IQ2_S`, `IQ3_XXS`, `IQ3_S`, `IQ4_NL` and `IQ4_XS`. A block in the pattern that llama.cpp's quantizers write for weights that are all zero counts as empty. Because real indexes are nearly flat, the flatness test is replaced by two tests: a stretch of two or more zero-scale blocks with data must lie next to a tiny scale or fill whole rows, and a flat window must not look more like random bytes than like the ordinary blocks of its tensor. File signatures and readable text are looked for as in the other formats. Tested on files quantized with llama.cpp's own quantizers and on 31 real `IQ` files with about one million zero-scale blocks with data, none of which gave a finding. [How the checks work](docs/how-it-works.md#the-iq-formats) describes the tests.
+
+### Changed
+
+- A file whose `IQ` tensors point past the end of the file is now reported as `ERROR`, as files with the other inspected formats already were, because the zero-scale check reads these tensors.
+
 ## [0.1.3] - 2026-11-29
 
 ### Added
